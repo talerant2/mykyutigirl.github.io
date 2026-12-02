@@ -24,6 +24,7 @@
             cursor: none; 
         }
 
+        /* --- КАСТОМНЫЙ СКРОЛЛБАР --- */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-color); }
         ::-webkit-scrollbar-thumb { background: var(--accent-pink); border-radius: 4px; }
@@ -39,6 +40,7 @@
             scroll-behavior: smooth;
         }
 
+        /* --- ЭКРАН ВХОДА (ДЛЯ АВТОПЛЕЯ МУЗЫКИ) --- */
         #intro-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: var(--bg-color); z-index: 10000;
@@ -57,6 +59,7 @@
         }
         #enter-btn:hover { background: var(--accent-pink); color: var(--bg-color); box-shadow: 0 0 20px var(--accent-pink); }
 
+        /* --- КАСТОМНЫЙ КУРСОР --- */
         .cursor {
             width: 20px; height: 20px; position: fixed; pointer-events: none; z-index: 9999;
             background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23d8a0a0"><path d="M12 0l3.09 8.26L24 12l-8.91 3.74L12 24l-3.09-8.26L0 12l8.91-3.74z"/></svg>');
@@ -71,13 +74,16 @@
         }
         @keyframes fadeOut { to { opacity: 0; transform: translate(-50%, -50%) scale(0); } }
 
+        /* --- ФОН (ТВОЯ САКУРА) --- */
         .bg-image {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            /* ТУТ ТЕПЕРЬ ТВОЙ ФАЙЛ */
             background-image: url('fon.jpg');
             background-size: cover; background-position: center;
             filter: brightness(0.2) grayscale(0.8) contrast(1.2); z-index: -1;
         }
 
+        /* --- ВЕРТИКАЛЬНЫЙ ТЕКСТ --- */
         .vertical-text {
             position: fixed; top: 50%; transform: translateY(-50%);
             writing-mode: vertical-rl; text-orientation: mixed;
@@ -87,6 +93,7 @@
         .v-left { left: 20px; }
         .v-right { right: 20px; }
 
+        /* --- ГЛАВНЫЙ ЭКРАН --- */
         .hero {
             height: 100vh; display: flex; flex-direction: column;
             justify-content: center; align-items: center; position: relative;
@@ -102,12 +109,14 @@
         h1:active { transform: scale(0.95); }
         .subtitle { font-family: 'Caveat', cursive; color: var(--accent-pink); font-size: 2rem; margin-top: 10px; transform: rotate(-3deg); text-align: center; }
 
+        /* --- ЗАГОЛОВКИ СЕКЦИЙ --- */
         .section-title {
             font-family: 'Noto Serif JP', serif; font-size: 2rem;
             color: var(--accent-pink); text-align: center;
             margin: 5rem 0 2rem 0; letter-spacing: 5px;
         }
 
+        /* --- СЕКЦИЯ ОБО МНЕ --- */
         .about-container {
             width: 80%; max-width: 900px; margin: 0 auto;
             background: rgba(10, 10, 10, 0.8); border: 1px solid var(--accent-pink);
@@ -125,6 +134,7 @@
         .about-text .cursor-blink { animation: blink 1s infinite; color: var(--accent-pink); font-weight: bold; }
         @keyframes blink { 50% { opacity: 0; } }
 
+        /* --- СЕКЦИЯ ИНТЕРЕСОВ --- */
         .interests-wrapper {
             width: 80%; max-width: 900px; margin: 0 auto;
             display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
@@ -138,6 +148,7 @@
         .interest-name { font-family: 'Space Mono', monospace; font-size: 1.1rem; color: var(--paper); }
         .interest-jp { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; color: var(--accent-pink); opacity: 0.5; }
 
+        /* --- ГАЛЕРЕЯ --- */
         .gallery-grid {
             width: 80%; max-width: 1000px; margin: 0 auto;
             display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
@@ -168,6 +179,7 @@
         .gallery-item:nth-child(1) { grid-column: span 2; }
         .gallery-item:nth-child(4) { grid-column: span 2; }
 
+        /* --- ПЛЕЕР --- */
         .player { position: fixed; bottom: 40px; left: 30px; background: #000; border: 1px solid var(--accent-pink); padding: 10px 20px; display: flex; align-items: center; gap: 15px; z-index: 100; box-shadow: 0 0 15px rgba(0,0,0,0.8); }
         .play-btn { background: none; border: none; color: var(--accent-pink); font-size: 1.2rem; cursor: pointer; font-family: 'Space Mono'; transition: color 0.3s; }
         .play-btn:hover { color: var(--paper); }
@@ -180,10 +192,12 @@
         .playing .bar:nth-child(4) { animation: bounce 0.7s infinite alternate-reverse; }
         @keyframes bounce { 0% { height: 5px; } 100% { height: 20px; } }
 
+        /* --- БЕГУЩАЯ СТРОКА --- */
         .marquee-container { position: fixed; bottom: 0; width: 100%; background: var(--accent-pink); color: var(--bg-color); overflow: hidden; white-space: nowrap; padding: 8px 0; font-weight: bold; font-size: 0.8rem; z-index: 99; }
         .marquee { display: inline-block; animation: marquee 25s linear infinite; }
         @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
+        /* --- ФУТЕР --- */
         footer { text-align: center; padding: 3rem 0 8rem 0; font-size: 0.8rem; color: #555; }
         .social-links { display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: 2rem; margin-bottom: 2rem; }
         .social-icon {
@@ -196,6 +210,7 @@
         .social-icon:hover { border-color: var(--paper); box-shadow: 0 0 15px var(--accent-pink); transform: translateY(-3px) rotate(10deg); }
         .social-icon:hover svg { transform: scale(1.1); fill: var(--paper); }
 
+        /* --- ПАСХАЛКА --- */
         .heart {
             position: fixed; pointer-events: none; z-index: 9999;
             color: var(--accent-pink); font-size: 24px;
@@ -220,6 +235,7 @@
 </head>
 <body>
 
+    <!-- ЭКРАН ВХОДА -->
     <div id="intro-screen">
         <h2>READY?</h2>
         <button id="enter-btn">ENTER</button>
@@ -236,11 +252,13 @@
         <div class="subtitle">a visual diary...</div>
     </header>
 
+    <!-- ОБО МНЕ -->
     <h2 class="section-title">私 // ABOUT ME</h2>
     <section class="about-container">
         <div class="about-text" id="typewriter"></div>
     </section>
 
+    <!-- ИНТЕРЕСЫ -->
     <h2 class="section-title">興味 // INTERESTS</h2>
     <section class="interests-wrapper">
         <div class="interest-item">
@@ -265,8 +283,10 @@
         </div>
     </section>
 
+    <!-- ГАЛЕРЕЯ -->
     <h2 class="section-title">写真 // ARCHIVE</h2>
     <section class="gallery-grid">
+        <!-- ТУТ ТЕПЕРЬ ТВОИ ФОТКИ -->
         <div class="gallery-item">
             <img src="photo1.jpg" alt="photo1">
             <div class="caption">'Cos of my jealousy...</div>
@@ -303,6 +323,7 @@
             <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
         </div>
         <div class="track-info">3rd Coast</div>
+        <!-- ТУТ ТВОЙ ТРЕК -->
         <audio id="audio" src="track.mp3"></audio>
     </div>
 
@@ -313,6 +334,7 @@
     </div>
 
     <script>
+        // --- 1. ЛОГИКА ВХОДА И АВТОПЛЕЯ ---
         const introScreen = document.getElementById('intro-screen');
         const enterBtn = document.getElementById('enter-btn');
         const audio = document.getElementById('audio');
@@ -343,6 +365,7 @@
             isPlaying = !isPlaying;
         });
 
+        // --- 2. КУРСОР И ШЛЕЙФ ---
         const cursor = document.getElementById('cursor');
         document.addEventListener('mousemove', (e) => {
             cursor.style.left = e.clientX + 'px';
@@ -358,13 +381,14 @@
             }
         });
 
+        // --- 3. ПЕЧАТНАЯ МАШИНКА ---
         const textToType = "Это мой кьюти-сайт, где вы можете узнать обо мне побольше и ощутить мой вайб. Меня зовут Аделина, на самом деле я меломанка и слушаю просто то, что мне нравится. Мне нравится стиль дрейн-няш, но на самом деле ещё джирай. Мне нравится подход и образы этих стилей, очень люблю дополнять образы заколками. Мои любимые цветы — это гвоздики, паучья лилия (как ни странно) и ещё сирень. Очень люблю кошек и буквально живу ими.";
         const typewriterElement = document.getElementById('typewriter');
         let i = 0;
 
         function typeWriter() {
             if (i < textToType.length) {
-                typewriterElement.innerHTML = textToType.substring(0, i + 1) + '<span class="cursor-blink">_</span>';
+                typewriterElement.innerHTML = textToText = textToType.substring(0, i + 1) + '<span class="cursor-blink">_</span>';
                 i++;
                 setTimeout(typeWriter, 30);
             } else {
@@ -373,6 +397,7 @@
         }
         setTimeout(typeWriter, 1500);
 
+        // --- 4. ПАСХАЛКА ---
         const easterEgg = document.getElementById('easter-egg');
         easterEgg.addEventListener('click', (e) => {
             for (let i = 0; i < 20; i++) {
@@ -392,6 +417,7 @@
             setTimeout(() => { heart.remove(); }, 1500);
         }
 
+        // Эффект курсора
         document.querySelectorAll('img, .interest-item, .social-icon, .play-btn, h1').forEach(item => {
             item.addEventListener('mouseenter', () => {
                 cursor.style.transform = 'translate(-50%, -50%) scale(1.8) rotate(90deg)';
