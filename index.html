@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Jealousy // Alt Zine</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
             --bg-color: #050505;
@@ -21,13 +22,15 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            cursor: none; 
+            cursor: none;
         }
 
-        /* --- КАСТОМНЫЙ СКРОЛЛБАР --- */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-color); }
-        ::-webkit-scrollbar-thumb { background: var(--accent-pink); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-pink);
+            border-radius: 4px;
+        }
         ::-webkit-scrollbar-thumb:hover { background: var(--paper); }
 
         body {
@@ -35,207 +38,488 @@
             color: var(--text-main);
             font-family: 'Space Mono', monospace;
             overflow-x: hidden;
+            isolation: isolate;
             background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
             background-blend-mode: overlay;
             scroll-behavior: smooth;
         }
 
-        /* --- ЭКРАН ВХОДА (ДЛЯ АВТОПЛЕЯ МУЗЫКИ) --- */
+        /* ЭКРАН ВХОДА */
         #intro-screen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--bg-color); z-index: 10000;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             transition: opacity 0.8s ease;
         }
-        #intro-screen h2 {
-            font-family: 'Noto Serif JP', serif; color: var(--accent-pink);
-            font-size: 2rem; margin-bottom: 2rem; letter-spacing: 5px;
-        }
-        #enter-btn {
-            background: transparent; border: 1px solid var(--accent-pink);
-            color: var(--accent-pink); padding: 15px 40px;
-            font-family: 'Space Mono', monospace; font-size: 1.2rem;
-            cursor: pointer; transition: all 0.3s;
-        }
-        #enter-btn:hover { background: var(--accent-pink); color: var(--bg-color); box-shadow: 0 0 20px var(--accent-pink); }
 
-        /* --- КАСТОМНЫЙ КУРСОР --- */
-        .cursor {
-            width: 20px; height: 20px; position: fixed; pointer-events: none; z-index: 9999;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23d8a0a0"><path d="M12 0l3.09 8.26L24 12l-8.91 3.74L12 24l-3.09-8.26L0 12l8.91-3.74z"/></svg>');
-            background-size: cover; transform: translate(-50%, -50%); transition: transform 0.1s ease-out;
+        #intro-screen h2 {
+            font-family: 'Noto Serif JP', serif;
+            color: var(--accent-pink);
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            letter-spacing: 5px;
         }
-        
+
+        #enter-btn {
+            background: transparent;
+            border: 1px solid var(--accent-pink);
+            color: var(--accent-pink);
+            padding: 15px 40px;
+            font-family: 'Space Mono', monospace;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #enter-btn:hover {
+            background: var(--accent-pink);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px var(--accent-pink);
+        }
+
+        /* КУРСОР */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23d8a0a0"><path d="M12 0l3.09 8.26L24 12l-8.91 3.74L12 24l-3.09-8.26L0 12l8.91-3.74z"/></svg>');
+            background-size: cover;
+            transform: translate(-50%, -50%);
+            transition: transform 0.1s ease-out;
+        }
+
         .cursor-trail {
-            width: 6px; height: 6px; position: fixed; pointer-events: none; z-index: 9998;
-            background-color: var(--accent-pink); border-radius: 50%;
-            transform: translate(-50%, -50%); opacity: 0.6;
+            width: 6px;
+            height: 6px;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            background-color: var(--accent-pink);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.6;
             animation: fadeOut 0.8s forwards;
         }
-        @keyframes fadeOut { to { opacity: 0; transform: translate(-50%, -50%) scale(0); } }
 
-        /* --- ФОН (ТВОЯ САКУРА) --- */
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0);
+            }
+        }
+
+        /* ФОН */
         .bg-image {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            /* ТУТ ТЕПЕРЬ ТВОЙ ФАЙЛ */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             background-image: url('fon.jpg');
-            background-size: cover; background-position: center;
-            filter: brightness(0.2) grayscale(0.8) contrast(1.2); z-index: -1;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.2) grayscale(0.8) contrast(1.2);
+            z-index: -1;
+            pointer-events: none;
         }
 
-        /* --- ВЕРТИКАЛЬНЫЙ ТЕКСТ --- */
+        /* ВЕРТИКАЛЬНЫЙ ТЕКСТ */
         .vertical-text {
-            position: fixed; top: 50%; transform: translateY(-50%);
-            writing-mode: vertical-rl; text-orientation: mixed;
-            font-family: 'Noto Serif JP', serif; font-size: 1.2rem;
-            letter-spacing: 10px; color: rgba(216, 160, 160, 0.3); z-index: 10;
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.2rem;
+            letter-spacing: 10px;
+            color: rgba(216, 160, 160, 0.3);
+            z-index: 10;
         }
+
         .v-left { left: 20px; }
         .v-right { right: 20px; }
 
-        /* --- ГЛАВНЫЙ ЭКРАН --- */
+        /* ГЛАВНЫЙ ЭКРАН */
         .hero {
-            height: 100vh; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
         }
+
         h1 {
-            font-family: 'UnifrakturMaguntia', cursive; 
-            font-size: 7rem; letter-spacing: 2px; color: var(--paper);
-            text-transform: capitalize; text-align: center;
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 7rem;
+            letter-spacing: 2px;
+            color: var(--paper);
+            text-transform: capitalize;
+            text-align: center;
             text-shadow: 0 0 20px rgba(216, 160, 160, 0.2);
-            transition: transform 0.3s; user-select: none;
+            transition: transform 0.3s;
+            user-select: none;
         }
-        h1:hover { transform: scale(1.05); text-shadow: 0 0 30px var(--accent-pink); }
+
+        h1:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 30px var(--accent-pink);
+        }
+
         h1:active { transform: scale(0.95); }
-        .subtitle { font-family: 'Caveat', cursive; color: var(--accent-pink); font-size: 2rem; margin-top: 10px; transform: rotate(-3deg); text-align: center; }
 
-        /* --- ЗАГОЛОВКИ СЕКЦИЙ --- */
+        .subtitle {
+            font-family: 'Caveat', cursive;
+            color: var(--accent-pink);
+            font-size: 2rem;
+            margin-top: 10px;
+            transform: rotate(-3deg);
+            text-align: center;
+        }
+
+        /* ЗАГОЛОВКИ */
         .section-title {
-            font-family: 'Noto Serif JP', serif; font-size: 2rem;
-            color: var(--accent-pink); text-align: center;
-            margin: 5rem 0 2rem 0; letter-spacing: 5px;
+            font-family: 'Noto Serif JP', serif;
+            font-size: 2rem;
+            color: var(--accent-pink);
+            text-align: center;
+            margin: 5rem 0 2rem 0;
+            letter-spacing: 5px;
         }
 
-        /* --- СЕКЦИЯ ОБО МНЕ --- */
+        /* ОБО МНЕ */
         .about-container {
-            width: 80%; max-width: 900px; margin: 0 auto;
-            background: rgba(10, 10, 10, 0.8); border: 1px solid var(--accent-pink);
-            padding: 3rem; position: relative; backdrop-filter: blur(5px);
+            width: 80%;
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid var(--accent-pink);
+            padding: 3rem;
+            position: relative;
+            backdrop-filter: blur(5px);
         }
-        .about-container::before {
-            content: "自己紹介 // PROFILE"; position: absolute; top: -12px; left: 20px;
-            background: var(--accent-pink); color: var(--bg-color); padding: 2px 10px;
-            font-family: 'Space Mono', monospace; font-weight: bold; font-size: 0.8rem;
-        }
-        .about-text {
-            font-family: 'Space Mono', monospace; font-size: 1.1rem; line-height: 1.8;
-            color: var(--text-main); min-height: 150px;
-        }
-        .about-text .cursor-blink { animation: blink 1s infinite; color: var(--accent-pink); font-weight: bold; }
-        @keyframes blink { 50% { opacity: 0; } }
 
-        /* --- СЕКЦИЯ ИНТЕРЕСОВ --- */
-        .interests-wrapper {
-            width: 80%; max-width: 900px; margin: 0 auto;
-            display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+        .about-container::before {
+            content: "自己紹介 // PROFILE";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--accent-pink);
+            color: var(--bg-color);
+            padding: 2px 10px;
+            font-family: 'Space Mono', monospace;
+            font-weight: bold;
+            font-size: 0.8rem;
         }
+
+        .about-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-main);
+            min-height: 150px;
+        }
+
+        .about-text .cursor-blink {
+            animation: blink 1s infinite;
+            color: var(--accent-pink);
+            font-weight: bold;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* ИНТЕРЕСЫ */
+        .interests-wrapper {
+            width: 80%;
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
         .interest-item {
             border-bottom: 1px dashed var(--accent-pink);
-            padding: 15px 0; display: flex; justify-content: space-between;
-            align-items: center; transition: all 0.3s;
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
         }
-        .interest-item:hover { padding-left: 15px; background: rgba(216,160,160,0.05); }
-        .interest-name { font-family: 'Space Mono', monospace; font-size: 1.1rem; color: var(--paper); }
-        .interest-jp { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; color: var(--accent-pink); opacity: 0.5; }
 
-        /* --- ГАЛЕРЕЯ --- */
-        .gallery-grid {
-            width: 80%; max-width: 1000px; margin: 0 auto;
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+        .interest-item:hover {
+            padding-left: 15px;
+            background: rgba(216,160,160,0.05);
         }
+
+        .interest-name {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.1rem;
+            color: var(--paper);
+        }
+
+        .interest-jp {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 1.2rem;
+            color: var(--accent-pink);
+            opacity: 0.5;
+        }
+
+        /* ГАЛЕРЕЯ */
+        .gallery-grid {
+            width: 80%;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
         .gallery-item {
-            position: relative; overflow: hidden;
+            position: relative;
+            overflow: hidden;
             border: 1px solid rgba(216, 160, 160, 0.2);
             background: var(--paper);
             padding: 10px 10px 40px 10px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.5);
             transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
+
         .gallery-item:hover {
             transform: translateY(-10px) scale(1.02) rotate(1deg);
             box-shadow: 0 15px 30px rgba(216, 160, 160, 0.2);
             z-index: 10;
         }
+
         .gallery-item img {
-            width: 100%; height: 100%; display: block;
+            width: 100%;
+            height: 100%;
+            display: block;
             filter: grayscale(1) contrast(1.2);
             transition: filter 0.5s ease;
         }
-        .gallery-item:hover img { filter: grayscale(0) contrast(1); }
-        .gallery-item .caption {
-            font-family: 'Caveat', cursive; font-size: 1.5rem; color: #333;
-            position: absolute; bottom: 5px; left: 0; width: 100%; text-align: center;
+
+        .gallery-item:hover img {
+            filter: grayscale(0) contrast(1);
         }
+
+        .gallery-item .caption {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: #333;
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+        }
+
         .gallery-item:nth-child(1) { grid-column: span 2; }
         .gallery-item:nth-child(4) { grid-column: span 2; }
 
-        /* --- ПЛЕЕР --- */
-        .player { position: fixed; bottom: 40px; left: 30px; background: #000; border: 1px solid var(--accent-pink); padding: 10px 20px; display: flex; align-items: center; gap: 15px; z-index: 100; box-shadow: 0 0 15px rgba(0,0,0,0.8); }
-        .play-btn { background: none; border: none; color: var(--accent-pink); font-size: 1.2rem; cursor: pointer; font-family: 'Space Mono'; transition: color 0.3s; }
-        .play-btn:hover { color: var(--paper); }
-        
-        .visualizer { display: flex; gap: 3px; height: 20px; align-items: flex-end; }
-        .bar { width: 4px; background: var(--accent-pink); height: 5px; transition: height 0.1s; }
-        .playing .bar:nth-child(1) { animation: bounce 0.5s infinite alternate; }
-        .playing .bar:nth-child(2) { animation: bounce 0.6s infinite alternate-reverse; }
-        .playing .bar:nth-child(3) { animation: bounce 0.4s infinite alternate; }
-        .playing .bar:nth-child(4) { animation: bounce 0.7s infinite alternate-reverse; }
-        @keyframes bounce { 0% { height: 5px; } 100% { height: 20px; } }
-
-        /* --- БЕГУЩАЯ СТРОКА --- */
-        .marquee-container { position: fixed; bottom: 0; width: 100%; background: var(--accent-pink); color: var(--bg-color); overflow: hidden; white-space: nowrap; padding: 8px 0; font-weight: bold; font-size: 0.8rem; z-index: 99; }
-        .marquee { display: inline-block; animation: marquee 25s linear infinite; }
-        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-        /* --- ФУТЕР --- */
-        footer { text-align: center; padding: 3rem 0 8rem 0; font-size: 0.8rem; color: #555; }
-        .social-links { display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: 2rem; margin-bottom: 2rem; }
-        .social-icon {
-            display: flex; justify-content: center; align-items: center;
-            width: 55px; height: 55px; background-color: rgba(0, 0, 0, 0.5);
-            border: 1px solid var(--accent-pink); border-radius: 50%;
-            transition: all 0.3s ease; backdrop-filter: blur(3px);
+        /* ПЛЕЕР */
+        .player {
+            position: fixed;
+            bottom: 40px;
+            left: 30px;
+            background: #000;
+            border: 1px solid var(--accent-pink);
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 100;
+            box-shadow: 0 0 15px rgba(0,0,0,0.8);
         }
-        .social-icon svg { width: 24px; height: 24px; fill: var(--accent-pink); transition: transform 0.3s ease; }
-        .social-icon:hover { border-color: var(--paper); box-shadow: 0 0 15px var(--accent-pink); transform: translateY(-3px) rotate(10deg); }
-        .social-icon:hover svg { transform: scale(1.1); fill: var(--paper); }
 
-        /* --- ПАСХАЛКА --- */
+        .play-btn {
+            background: none;
+            border: none;
+            color: var(--accent-pink);
+            font-size: 1.2rem;
+            cursor: pointer;
+            font-family: 'Space Mono';
+            transition: color 0.3s;
+        }
+
+        .play-btn:hover { color: var(--paper); }
+
+        .visualizer {
+            display: flex;
+            gap: 3px;
+            height: 20px;
+            align-items: flex-end;
+        }
+
+        .bar {
+            width: 4px;
+            background: var(--accent-pink);
+            height: 5px;
+            transition: height 0.1s;
+        }
+
+        .playing .bar:nth-child(1) {
+            animation: bounce 0.5s infinite alternate;
+        }
+
+        .playing .bar:nth-child(2) {
+            animation: bounce 0.6s infinite alternate-reverse;
+        }
+
+        .playing .bar:nth-child(3) {
+            animation: bounce 0.4s infinite alternate;
+        }
+
+        .playing .bar:nth-child(4) {
+            animation: bounce 0.7s infinite alternate-reverse;
+        }
+
+        @keyframes bounce {
+            0% { height: 5px; }
+            100% { height: 20px; }
+        }
+
+        /* БЕГУЩАЯ СТРОКА */
+        .marquee-container {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--accent-pink);
+            color: var(--bg-color);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 8px 0;
+            font-weight: bold;
+            font-size: 0.8rem;
+            z-index: 99;
+        }
+
+        .marquee {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ФУТЕР */
+        footer {
+            text-align: center;
+            padding: 3rem 0 8rem 0;
+            font-size: 0.8rem;
+            color: #555;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 55px;
+            height: 55px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--accent-pink);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(3px);
+        }
+
+        .social-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--accent-pink);
+            transition: transform 0.3s ease;
+        }
+
+        .social-icon:hover {
+            border-color: var(--paper);
+            box-shadow: 0 0 15px var(--accent-pink);
+            transform: translateY(-3px) rotate(10deg);
+        }
+
+        .social-icon:hover svg {
+            transform: scale(1.1);
+            fill: var(--paper);
+        }
+
+        /* ПАСХАЛКА */
         .heart {
-            position: fixed; pointer-events: none; z-index: 9999;
-            color: var(--accent-pink); font-size: 24px;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            color: var(--accent-pink);
+            font-size: 24px;
             animation: floatUp 1.5s ease-in forwards;
         }
+
         @keyframes floatUp {
-            0% { transform: translateY(0) scale(1); opacity: 1; }
-            100% { transform: translateY(-150px) scale(0); opacity: 0; }
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-150px) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @media (hover: none), (pointer: coarse) {
+            * { cursor: auto; }
+            .cursor, .cursor-trail { display: none; }
         }
 
         @media (max-width: 768px) {
             h1 { font-size: 4rem; }
             .vertical-text { display: none; }
-            .player { bottom: 60px; left: 10px; right: 10px; justify-content: center; }
-            .about-container { width: 95%; padding: 1.5rem; }
-            .interests-wrapper { grid-template-columns: 1fr; width: 90%; }
-            .gallery-grid { grid-template-columns: 1fr; width: 90%; }
+            .player {
+                bottom: 60px;
+                left: 10px;
+                right: 10px;
+                justify-content: center;
+            }
+            .about-container {
+                width: 95%;
+                padding: 1.5rem;
+            }
+            .interests-wrapper {
+                grid-template-columns: 1fr;
+                width: 90%;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                width: 90%;
+            }
             .gallery-item:nth-child(1) { grid-column: span 1; }
             .gallery-item:nth-child(4) { grid-column: span 1; }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- ЭКРАН ВХОДА -->
     <div id="intro-screen">
         <h2>READY?</h2>
         <button id="enter-btn">ENTER</button>
@@ -254,29 +538,35 @@
 
     <!-- ОБО МНЕ -->
     <h2 class="section-title">私 // ABOUT ME</h2>
+
     <section class="about-container">
         <div class="about-text" id="typewriter"></div>
     </section>
 
     <!-- ИНТЕРЕСЫ -->
     <h2 class="section-title">興味 // INTERESTS</h2>
+
     <section class="interests-wrapper">
         <div class="interest-item">
             <span class="interest-name">DRAIN NYASH / GYARU</span>
             <span class="interest-jp">スタイル</span>
         </div>
+
         <div class="interest-item">
             <span class="interest-name">MELOMANIA</span>
             <span class="interest-jp">音楽</span>
         </div>
+
         <div class="interest-item">
             <span class="interest-name">HAIR CLIPS</span>
             <span class="interest-jp">ヘアアクセ</span>
         </div>
+
         <div class="interest-item">
             <span class="interest-name">CARNATIONS & LILIES</span>
             <span class="interest-jp">花</span>
         </div>
+
         <div class="interest-item" style="grid-column: span 2; text-align: center; justify-content: center; gap: 20px;">
             <span class="interest-name">CATS (MY LIFE)</span>
             <span class="interest-jp">猫</span>
@@ -285,22 +575,25 @@
 
     <!-- ГАЛЕРЕЯ -->
     <h2 class="section-title">写真 // ARCHIVE</h2>
+
     <section class="gallery-grid">
-        <!-- ТУТ ТЕПЕРЬ ТВОИ ФОТКИ -->
         <div class="gallery-item">
-            <img src="photo1.jpg" alt="photo1">
+            <img src="photo 1.jpg" alt="photo 1">
             <div class="caption">'Cos of my jealousy...</div>
         </div>
+
         <div class="gallery-item">
-            <img src="photo2.jpg" alt="photo2">
+            <img src="photo 2.jpg" alt="photo 2">
             <div class="caption">It's all better together</div>
         </div>
+
         <div class="gallery-item">
-            <img src="photo3.jpg" alt="photo3">
+            <img src="photo 3.jpg" alt="photo 3">
             <div class="caption">Show me one last time</div>
         </div>
+
         <div class="gallery-item">
-            <img src="photo4.jpg" alt="photo4">
+            <img src="photo 4.jpg" alt="photo 4">
             <div class="caption">We just coast, coast</div>
         </div>
     </section>
@@ -308,97 +601,132 @@
     <footer>
         <div class="social-links">
             <a href="https://t.me/+nlYt5P5ydAsxY2Yy" target="_blank" rel="noopener noreferrer" class="social-icon" title="Telegram">
-                <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                <svg viewBox="0 0 24 24">
+                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
             </a>
+
             <a href="https://www.tiktok.com/@ladi_lina6" target="_blank" rel="noopener noreferrer" class="social-icon" title="TikTok">
-                <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                <svg viewBox="0 0 24 24">
+                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.02-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                </svg>
             </a>
         </div>
+
         © 2024 <span>ADELINA</span> // ALL RIGHTS RESERVED
     </footer>
 
+    <!-- ПЛЕЕР -->
     <div class="player" id="player">
         <button class="play-btn" id="playBtn">❚❚ PAUSE</button>
+
         <div class="visualizer">
-            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
         </div>
+
         <div class="track-info">3rd Coast</div>
-        <!-- ТУТ ТВОЙ ТРЕК -->
         <audio id="audio" src="track.mp3"></audio>
     </div>
 
     <div class="marquee-container">
         <div class="marquee">
-            THOUGHT OF YOU LAST NIGHT // WAS IF MY JEALOUSY // ALL THE WAY, WE JUST COAST // 嫉妬 // THOUGHT OF YOU LAST NIGHT // WAS IF MY JEALOUSY // ALL THE WAY, WE JUST COAST // 嫉妬 // 
+            THOUGHT OF YOU LAST NIGHT // WAS IF MY JEALOUSY // ALL THE WAY, WE JUST COAST // 嫉妬 //
+            THOUGHT OF YOU LAST NIGHT // WAS IF MY JEALOUSY // ALL THE WAY, WE JUST COAST // 嫉妬 //
         </div>
     </div>
 
     <script>
-        // --- 1. ЛОГИКА ВХОДА И АВТОПЛЕЯ ---
+        // 1. ВХОД И МУЗЫКА
         const introScreen = document.getElementById('intro-screen');
         const enterBtn = document.getElementById('enter-btn');
         const audio = document.getElementById('audio');
         const player = document.getElementById('player');
         const playBtn = document.getElementById('playBtn');
+
         let isPlaying = false;
+
+        audio.addEventListener('play', () => {
+            isPlaying = true;
+            playBtn.innerHTML = '❚❚ PAUSE';
+            player.classList.add('playing');
+        });
+
+        audio.addEventListener('pause', () => {
+            isPlaying = false;
+            playBtn.innerHTML = '▶ PLAY';
+            player.classList.remove('playing');
+        });
 
         enterBtn.addEventListener('click', () => {
             introScreen.style.opacity = '0';
-            setTimeout(() => { introScreen.style.display = 'none'; }, 800);
-            
-            audio.play().then(() => {
-                isPlaying = true;
-                player.classList.add('playing');
-            }).catch(e => console.log("Ошибка автоплея: ", e));
+
+            setTimeout(() => {
+                introScreen.style.display = 'none';
+            }, 800);
+
+            audio.play().catch(error => {
+                console.log('Ошибка запуска музыки:', error);
+            });
         });
 
         playBtn.addEventListener('click', () => {
-            if (isPlaying) {
+            if (!audio.paused) {
                 audio.pause();
-                playBtn.innerHTML = '▶ PLAY';
-                player.classList.remove('playing');
             } else {
-                audio.play();
-                playBtn.innerHTML = '❚❚ PAUSE';
-                player.classList.add('playing');
+                audio.play().catch(error => {
+                    console.log('Не удалось запустить музыку:', error);
+                });
             }
-            isPlaying = !isPlaying;
         });
 
-        // --- 2. КУРСОР И ШЛЕЙФ ---
+        // 2. КУРСОР И ШЛЕЙФ
         const cursor = document.getElementById('cursor');
+
         document.addEventListener('mousemove', (e) => {
             cursor.style.left = e.clientX + 'px';
             cursor.style.top = e.clientY + 'px';
-            
-            if (Math.random() > 0.85) { 
+
+            if (Math.random() > 0.85) {
                 const trail = document.createElement('div');
                 trail.classList.add('cursor-trail');
                 trail.style.left = e.clientX + 'px';
                 trail.style.top = e.clientY + 'px';
+
                 document.body.appendChild(trail);
-                setTimeout(() => { trail.remove(); }, 800);
+
+                setTimeout(() => {
+                    trail.remove();
+                }, 800);
             }
         });
 
-        // --- 3. ПЕЧАТНАЯ МАШИНКА ---
+        // 3. ПЕЧАТНАЯ МАШИНКА
         const textToType = "Это мой кьюти-сайт, где вы можете узнать обо мне побольше и ощутить мой вайб. Меня зовут Аделина, на самом деле я меломанка и слушаю просто то, что мне нравится. Мне нравится стиль дрейн-няш, но на самом деле ещё джирай. Мне нравится подход и образы этих стилей, очень люблю дополнять образы заколками. Мои любимые цветы — это гвоздики, паучья лилия (как ни странно) и ещё сирень. Очень люблю кошек и буквально живу ими.";
+
         const typewriterElement = document.getElementById('typewriter');
         let i = 0;
 
         function typeWriter() {
             if (i < textToType.length) {
-                typewriterElement.innerHTML = textToText = textToType.substring(0, i + 1) + '<span class="cursor-blink">_</span>';
+                typewriterElement.innerHTML =
+                    textToType.substring(0, i + 1) +
+                    '<span class="cursor-blink">_</span>';
+
                 i++;
                 setTimeout(typeWriter, 30);
             } else {
                 typewriterElement.innerHTML = textToType;
             }
         }
+
         setTimeout(typeWriter, 1500);
 
-        // --- 4. ПАСХАЛКА ---
+        // 4. ПАСХАЛКА
         const easterEgg = document.getElementById('easter-egg');
+
         easterEgg.addEventListener('click', (e) => {
             for (let i = 0; i < 20; i++) {
                 createHeart(e.clientX, e.clientY);
@@ -409,25 +737,50 @@
             const heart = document.createElement('div');
             heart.classList.add('heart');
             heart.innerHTML = '♥';
-            heart.style.left = (x + (Math.random() - 0.5) * 200) + 'px';
-            heart.style.top = (y + (Math.random() - 0.5) * 100) + 'px';
-            heart.style.color = Math.random() > 0.5 ? 'var(--accent-pink)' : 'var(--paper)';
-            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+
+            heart.style.left =
+                (x + (Math.random() - 0.5) * 200) + 'px';
+
+            heart.style.top =
+                (y + (Math.random() - 0.5) * 100) + 'px';
+
+            heart.style.color =
+                Math.random() > 0.5
+                    ? 'var(--accent-pink)'
+                    : 'var(--paper)';
+
+            heart.style.fontSize =
+                (Math.random() * 20 + 10) + 'px';
+
             document.body.appendChild(heart);
-            setTimeout(() => { heart.remove(); }, 1500);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 1500);
         }
 
-        // Эффект курсора
-        document.querySelectorAll('img, .interest-item, .social-icon, .play-btn, h1').forEach(item => {
+        // 5. ЭФФЕКТ КУРСОРА
+        document.querySelectorAll(
+            'img, .interest-item, .social-icon, .play-btn, h1'
+        ).forEach(item => {
+
             item.addEventListener('mouseenter', () => {
-                cursor.style.transform = 'translate(-50%, -50%) scale(1.8) rotate(90deg)';
-                cursor.style.backgroundImage = "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%23a11d1d\"><path d=\"M12 0l3.09 8.26L24 12l-8.91 3.74L12 24l-3.09-8.26L0 12l8.91-3.74z\"/></svg>')";
+                cursor.style.transform =
+                    'translate(-50%, -50%) scale(1.8) rotate(90deg)';
+
+                cursor.style.backgroundImage =
+                    "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%23a11d1d\"><path d=\"M12 0l3.09 8.26L24 12l-8.91 3.74L12 24l-3.09-8.26L0 12l8.91-3.74z\"/></svg>')";
             });
+
             item.addEventListener('mouseleave', () => {
-                cursor.style.transform = 'translate(-50%, -50%) scale(1) rotate(0deg)';
-                cursor.style.backgroundImage = "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%23d8a0a0\"><path d=\"M12 0l3.09 8.26L24 12l-8.91 3.74L12 24l-3.09-8.26L0 12l8.91-3.74z\"/></svg>')";
+                cursor.style.transform =
+                    'translate(-50%, -50%) scale(1) rotate(0deg)';
+
+                cursor.style.backgroundImage =
+                    "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"%23d8a0a0\"><path d=\"M12 0l3.09 8.26L24 12l-8.91 3.74L12 24l-3.09-8.26L0 12l8.91-3.74z\"/></svg>')";
             });
         });
     </script>
+
 </body>
 </html>
