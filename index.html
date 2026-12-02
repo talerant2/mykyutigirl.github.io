@@ -24,7 +24,6 @@
             cursor: none; 
         }
 
-        
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg-color); }
         ::-webkit-scrollbar-thumb { background: var(--accent-pink); border-radius: 4px; }
@@ -40,7 +39,6 @@
             scroll-behavior: smooth;
         }
 
-        
         #intro-screen {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: var(--bg-color); z-index: 10000;
@@ -59,7 +57,6 @@
         }
         #enter-btn:hover { background: var(--accent-pink); color: var(--bg-color); box-shadow: 0 0 20px var(--accent-pink); }
 
-        
         .cursor {
             width: 20px; height: 20px; position: fixed; pointer-events: none; z-index: 9999;
             background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23d8a0a0"><path d="M12 0l3.09 8.26L24 12l-8.91 3.74L12 24l-3.09-8.26L0 12l8.91-3.74z"/></svg>');
@@ -74,15 +71,13 @@
         }
         @keyframes fadeOut { to { opacity: 0; transform: translate(-50%, -50%) scale(0); } }
 
-       
         .bg-image {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background-image: url('https://images.unsplash.com/photo-1522383225653-ed111181a951?q=80&w=2076&auto=format&fit=crop');
+            background-image: url('fon.jpg');
             background-size: cover; background-position: center;
             filter: brightness(0.2) grayscale(0.8) contrast(1.2); z-index: -1;
         }
 
-        
         .vertical-text {
             position: fixed; top: 50%; transform: translateY(-50%);
             writing-mode: vertical-rl; text-orientation: mixed;
@@ -92,7 +87,6 @@
         .v-left { left: 20px; }
         .v-right { right: 20px; }
 
-        
         .hero {
             height: 100vh; display: flex; flex-direction: column;
             justify-content: center; align-items: center; position: relative;
@@ -108,14 +102,12 @@
         h1:active { transform: scale(0.95); }
         .subtitle { font-family: 'Caveat', cursive; color: var(--accent-pink); font-size: 2rem; margin-top: 10px; transform: rotate(-3deg); text-align: center; }
 
-        
         .section-title {
             font-family: 'Noto Serif JP', serif; font-size: 2rem;
             color: var(--accent-pink); text-align: center;
             margin: 5rem 0 2rem 0; letter-spacing: 5px;
         }
 
-        
         .about-container {
             width: 80%; max-width: 900px; margin: 0 auto;
             background: rgba(10, 10, 10, 0.8); border: 1px solid var(--accent-pink);
@@ -133,7 +125,6 @@
         .about-text .cursor-blink { animation: blink 1s infinite; color: var(--accent-pink); font-weight: bold; }
         @keyframes blink { 50% { opacity: 0; } }
 
-        
         .interests-wrapper {
             width: 80%; max-width: 900px; margin: 0 auto;
             display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
@@ -147,7 +138,6 @@
         .interest-name { font-family: 'Space Mono', monospace; font-size: 1.1rem; color: var(--paper); }
         .interest-jp { font-family: 'Noto Serif JP', serif; font-size: 1.2rem; color: var(--accent-pink); opacity: 0.5; }
 
-        
         .gallery-grid {
             width: 80%; max-width: 1000px; margin: 0 auto;
             display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
@@ -160,7 +150,6 @@
             box-shadow: 0 5px 15px rgba(0,0,0,0.5);
             transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
-        
         .gallery-item:hover {
             transform: translateY(-10px) scale(1.02) rotate(1deg);
             box-shadow: 0 15px 30px rgba(216, 160, 160, 0.2);
@@ -176,11 +165,9 @@
             font-family: 'Caveat', cursive; font-size: 1.5rem; color: #333;
             position: absolute; bottom: 5px; left: 0; width: 100%; text-align: center;
         }
-        /* Разные размеры для сетки */
         .gallery-item:nth-child(1) { grid-column: span 2; }
         .gallery-item:nth-child(4) { grid-column: span 2; }
 
-        
         .player { position: fixed; bottom: 40px; left: 30px; background: #000; border: 1px solid var(--accent-pink); padding: 10px 20px; display: flex; align-items: center; gap: 15px; z-index: 100; box-shadow: 0 0 15px rgba(0,0,0,0.8); }
         .play-btn { background: none; border: none; color: var(--accent-pink); font-size: 1.2rem; cursor: pointer; font-family: 'Space Mono'; transition: color 0.3s; }
         .play-btn:hover { color: var(--paper); }
@@ -193,12 +180,10 @@
         .playing .bar:nth-child(4) { animation: bounce 0.7s infinite alternate-reverse; }
         @keyframes bounce { 0% { height: 5px; } 100% { height: 20px; } }
 
-        
         .marquee-container { position: fixed; bottom: 0; width: 100%; background: var(--accent-pink); color: var(--bg-color); overflow: hidden; white-space: nowrap; padding: 8px 0; font-weight: bold; font-size: 0.8rem; z-index: 99; }
         .marquee { display: inline-block; animation: marquee 25s linear infinite; }
         @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        
         footer { text-align: center; padding: 3rem 0 8rem 0; font-size: 0.8rem; color: #555; }
         .social-links { display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: 2rem; margin-bottom: 2rem; }
         .social-icon {
@@ -211,7 +196,6 @@
         .social-icon:hover { border-color: var(--paper); box-shadow: 0 0 15px var(--accent-pink); transform: translateY(-3px) rotate(10deg); }
         .social-icon:hover svg { transform: scale(1.1); fill: var(--paper); }
 
-        
         .heart {
             position: fixed; pointer-events: none; z-index: 9999;
             color: var(--accent-pink); font-size: 24px;
@@ -236,7 +220,6 @@
 </head>
 <body>
 
-    
     <div id="intro-screen">
         <h2>READY?</h2>
         <button id="enter-btn">ENTER</button>
@@ -249,18 +232,15 @@
     <div class="vertical-text v-right">自己紹介 // SELF INTRO // 嫉妬</div>
 
     <header class="hero">
-        <!-- При клике сработает пасхалка -->
         <h1 id="easter-egg">My Jealousy</h1>
         <div class="subtitle">a visual diary...</div>
     </header>
 
-    
     <h2 class="section-title">私 // ABOUT ME</h2>
     <section class="about-container">
         <div class="about-text" id="typewriter"></div>
     </section>
 
-    
     <h2 class="section-title">興味 // INTERESTS</h2>
     <section class="interests-wrapper">
         <div class="interest-item">
@@ -285,23 +265,22 @@
         </div>
     </section>
 
-    
     <h2 class="section-title">写真 // ARCHIVE</h2>
     <section class="gallery-grid">
         <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80&w=800&auto=format&fit=crop" alt="photo1">
+            <img src="photo1.jpg" alt="photo1">
             <div class="caption">'Cos of my jealousy...</div>
         </div>
         <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=800&auto=format&fit=crop" alt="photo2">
+            <img src="photo2.jpg" alt="photo2">
             <div class="caption">It's all better together</div>
         </div>
         <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=800&auto=format&fit=crop" alt="photo3">
+            <img src="photo3.jpg" alt="photo3">
             <div class="caption">Show me one last time</div>
         </div>
         <div class="gallery-item">
-            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=800&auto=format&fit=crop" alt="photo4">
+            <img src="photo4.jpg" alt="photo4">
             <div class="caption">We just coast, coast</div>
         </div>
     </section>
@@ -334,7 +313,6 @@
     </div>
 
     <script>
-        
         const introScreen = document.getElementById('intro-screen');
         const enterBtn = document.getElementById('enter-btn');
         const audio = document.getElementById('audio');
@@ -346,7 +324,6 @@
             introScreen.style.opacity = '0';
             setTimeout(() => { introScreen.style.display = 'none'; }, 800);
             
-            // Включаем музыку
             audio.play().then(() => {
                 isPlaying = true;
                 player.classList.add('playing');
@@ -366,7 +343,6 @@
             isPlaying = !isPlaying;
         });
 
-        
         const cursor = document.getElementById('cursor');
         document.addEventListener('mousemove', (e) => {
             cursor.style.left = e.clientX + 'px';
@@ -382,7 +358,6 @@
             }
         });
 
-        
         const textToType = "Это мой кьюти-сайт, где вы можете узнать обо мне побольше и ощутить мой вайб. Меня зовут Аделина, на самом деле я меломанка и слушаю просто то, что мне нравится. Мне нравится стиль дрейн-няш, но на самом деле ещё джирай. Мне нравится подход и образы этих стилей, очень люблю дополнять образы заколками. Мои любимые цветы — это гвоздики, паучья лилия (как ни странно) и ещё сирень. Очень люблю кошек и буквально живу ими.";
         const typewriterElement = document.getElementById('typewriter');
         let i = 0;
@@ -396,9 +371,8 @@
                 typewriterElement.innerHTML = textToType;
             }
         }
-        setTimeout(typeWriter, 1500); // Начинаем печатать после входа
+        setTimeout(typeWriter, 1500);
 
-        
         const easterEgg = document.getElementById('easter-egg');
         easterEgg.addEventListener('click', (e) => {
             for (let i = 0; i < 20; i++) {
@@ -410,18 +384,14 @@
             const heart = document.createElement('div');
             heart.classList.add('heart');
             heart.innerHTML = '♥';
-            // Рандомный разброс
             heart.style.left = (x + (Math.random() - 0.5) * 200) + 'px';
             heart.style.top = (y + (Math.random() - 0.5) * 100) + 'px';
-            // Рандомный цвет (розовый или белый)
             heart.style.color = Math.random() > 0.5 ? 'var(--accent-pink)' : 'var(--paper)';
             heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
-            
             document.body.appendChild(heart);
             setTimeout(() => { heart.remove(); }, 1500);
         }
 
-        
         document.querySelectorAll('img, .interest-item, .social-icon, .play-btn, h1').forEach(item => {
             item.addEventListener('mouseenter', () => {
                 cursor.style.transform = 'translate(-50%, -50%) scale(1.8) rotate(90deg)';
